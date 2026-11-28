@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imprimer des possibles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--
+  Imprimer des possibles. Proposition à la direction, mission de référent numérique.
+  Sources dans le vault, citées et non recopiées :
+  · 2.recherches/bambu_p2s/recherche_bambu_p2s.md : machine, prix, coûts, usages par option, risques, financement, objections
+  · 3.connaissances/bibliotheque/wiki/pedagogie/autonomie_numerique/autonomie_numerique_fes.md : trois questions face au blocage
+  · 3.connaissances/bibliotheque/wiki/pedagogie/philosophie/snyder_conditions_de_la_liberte.md : verdicts identitaires
+  · 3.connaissances/bibliotheque/wiki/pedagogie/philosophie/gestion_du_changement.md : coalition, victoires rapides
+  · 3.connaissances/bibliotheque/wiki/pedagogie/STEAM/FMTTN.md : l’imprimante 3D parmi les outils du référentiel
+  · 3.connaissances/bibliotheque/wiki/pedagogie/design_pedagogique/piliers_dehaene.md : l’erreur comme signal
+  Références vérifiées en ligne le 2026-11-28 : Musil (titre du chapitre 4, trad. Jaccottet), Freinet (presse en classe, octobre 1924), Blikstein (2013, keychain syndrome).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:ital,wght@0,300;0,400;0,600;0,700;1,300&amp;family=Oswald:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sym-cube" viewBox="0 0 100 100">
+      <path d="M50 8 L90 30 L50 52 L10 30 Z" fill="var(--cube-top, #1FA3A0)"/>
+      <path d="M10 30 L50 52 L50 94 L10 72 Z" fill="var(--cube-left, #127676)"/>
+      <path d="M50 52 L90 30 L90 72 L50 94 Z" fill="var(--cube-right, #0B4E4E)"/>
+      <path d="M10 37 L50 59 M10 44 L50 66 M10 51 L50 73 M10 58 L50 80 M10 65 L50 87 M50 59 L90 37 M50 66 L90 44 M50 73 L90 51 M50 80 L90 58 M50 87 L90 65" stroke="rgba(13,22,23,.28)" stroke-width="1.2" fill="none"/>
+    </symbol>
+    <symbol id="sym-person" viewBox="0 0 60 100">
+      <circle cx="30" cy="20" r="14" fill="currentColor"/>
+      <path d="M6 98 C6 62 17 44 30 44 C43 44 54 62 54 98 Z" fill="currentColor"/>
+    </symbol>
+    <filter id="ink-rough" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="deck" id="deck">
+
+  <header class="hud hud-top">
+    <p class="brand"><span class="brand-mark" aria-hidden="true"></span>Imprimer des possibles</p>
+    <nav class="chapter-nav" id="chapter-nav" aria-label="Chapitres">
+      <ol>
+        <li><button type="button" class="chapter-link" data-chapter-target="Le possible">Le possible</button></li>
+        <li><button type="button" class="chapter-link" data-chapter-target="La machine">La machine</button></li>
+        <li><button type="button" class="chapter-link" data-chapter-target="Les élèves">Les élèves</button></li>
+        <li><button type="button" class="chapter-link" data-chapter-target="Les projets">Les projets</button></li>
+        <li><button type="button" class="chapter-link" data-chapter-target="Les conditions">Les conditions</button></li>
+        <li><button type="button" class="chapter-link" data-chapter-target="La décision">La décision</button></li>
+      </ol>
+    </nav>
+    <p class="telemetry" id="telemetry" aria-hidden="true">Couche 01/22 · Z 0,20&nbsp;mm · buse 220&nbsp;°C</p>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="stage-frame" id="stage-frame">
+
+      <!-- ================= 1 · COUVERTURE ================= -->
+      <section class="slide is-dark s-cover" id="slide-1" data-key="couverture" data-chapter="Le possible" aria-label="Imprimer des possibles">
+        <div class="cover">
+          <h1 class="sr-only">Imprimer des possibles</h1>
+          <canvas class="cover-canvas" id="cover-canvas" width="1400" height="440" data-scene="textprint" data-lines="IMPRIMER|DES POSSIBLES" data-size="210" data-status="cover-status" data-done-class="is-printed" aria-hidden="true">Imprimer des possibles</canvas>
+          <p class="cover-status mono" id="cover-status" aria-hidden="true">Préchauffage de la buse</p>
+          <p class="cover-sub">Une imprimante 3D au service de nos élèves</p>
+          <p class="cover-byline mono">Antonin Bareau · référent numérique · proposition à la direction</p>
+        </div>
+      </section>
+
+      <!-- ================= 2 · MUSIL ================= -->
+      <section class="slide s-musil" id="slide-2" data-key="sens-du-possible" data-chapter="Le possible" aria-label="Le sens du possible">
+        <figure class="musil">
+          <h2 class="quote-title"><span class="q-mark" aria-hidden="true">«</span>&nbsp;S’il y a un sens du réel, il doit y avoir aussi un sens du possible.&nbsp;<span class="q-mark" aria-hidden="true">»</span></h2>
+          <figcaption class="cite">Robert Musil, <cite>L’Homme sans qualités</cite>, chapitre&nbsp;4 (trad. Philippe Jaccottet)</figcaption>
+        </figure>
+        <div class="duo" data-build="1">
+          <p class="duo-col duo-real"><span class="duo-word">Réel</span><span class="duo-cap">ce qui est</span></p>
+          <p class="duo-col duo-possible"><span class="duo-word word-possible" data-text="Possible">Possible</span><span class="duo-cap">ce qui pourrait être</span></p>
+        </div>
+      </section>
+
+      <!-- ================= 3 · BASCULE ================= -->
+      <section class="slide is-dark s-bascule" id="slide-3" data-key="bascule" data-chapter="Le possible" aria-label="De l’autre côté de l’objet">
+        <header class="slide-head"><h2 class="title">De l’autre côté de l’objet</h2></header>
+        <div class="bascule">
+          <article class="side side-today" data-build="1">
+            <p class="side-kicker mono">Aujourd’hui</p>
+            <svg class="flow" viewBox="0 0 560 190" aria-hidden="true">
+              <use href="#sym-cube" x="20" y="22" width="130" height="130"/>
+              <path class="flow-arrow" d="M175 95 H372" stroke="#1FA3A0" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M360 81 L380 95 L360 109" stroke="#1FA3A0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <use href="#sym-person" x="410" y="30" width="78" height="130" color="#F2EFE6"/>
+              <text x="85" y="182" text-anchor="middle" class="svg-cap">conçu ailleurs</text>
+              <text x="449" y="182" text-anchor="middle" class="svg-cap">l’élève</text>
+            </svg>
+            <p class="side-text">Nos élèves <strong>utilisent</strong> des objets conçus par d’autres.</p>
+          </article>
+          <div class="bascule-pivot" aria-hidden="true">
+            <svg viewBox="0 0 80 80"><path d="M16 30 A26 26 0 0 1 62 24" stroke="#E3A535" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M54 14 L63 25 L50 30" stroke="#E3A535" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 50 A26 26 0 0 1 18 56" stroke="#E4632E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M26 66 L17 55 L30 50" stroke="#E4632E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <article class="side side-tomorrow" data-build="2">
+            <p class="side-kicker mono">Avec une imprimante</p>
+            <svg class="flow" viewBox="0 0 560 190" aria-hidden="true">
+              <use href="#sym-person" x="14" y="30" width="78" height="130" color="#E3A535"/>
+              <path class="flow-arrow" d="M104 95 H190" stroke="#E3A535" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M178 81 L198 95 L178 109" stroke="#E3A535" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <use href="#sym-cube" x="214" y="22" width="130" height="130" class="cube-hot"/>
+              <path class="flow-arrow" d="M368 95 H452" stroke="#E4632E" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M440 81 L460 95 L440 109" stroke="#E4632E" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <use href="#sym-person" x="472" y="30" width="78" height="130" color="#F2EFE6"/>
+              <text x="53" y="182" text-anchor="middle" class="svg-cap">l’élève</text>
+              <text x="279" y="182" text-anchor="middle" class="svg-cap">son objet</text>
+              <text x="511" y="182" text-anchor="middle" class="svg-cap">un usager</text>
+            </svg>
+            <p class="side-text">Ils <strong>conçoivent</strong> des objets dont d’autres se servent.</p>
+          </article>
+        </div>
+        <p class="footnote" data-build="3">Le référentiel FMTTN du tronc commun range déjà l’imprimante 3D parmi ses outils.</p>
+      </section>
+
+      <!-- ================= 4 · FREINET ================= -->
+      <section class="slide s-freinet" id="slide-4" data-key="freinet" data-chapter="Le possible" aria-label="Il y a un siècle, une imprimerie à l’école">
+        <header class="slide-head"><h2 class="title">Il y a un siècle, une imprimerie à l’école</h2></header>
+        <div class="freinet">
+          <article class="era era-1924" data-build="1">
+            <p class="era-kicker mono">Octobre 1924 · Bar-sur-Loup</p>
+            <div class="era-visual" aria-hidden="true">
+              <div class="composteur">
+                <span class="sort" style="--i:0">T</span><span class="sort" style="--i:1">E</span><span class="sort" style="--i:2">X</span><span class="sort" style="--i:3">T</span><span class="sort" style="--i:4">E</span><span class="sort sort-space" style="--i:5"></span><span class="sort" style="--i:6">L</span><span class="sort" style="--i:7">I</span><span class="sort" style="--i:8">B</span><span class="sort" style="--i:9">R</span><span class="sort" style="--i:10">E</span>
+              </div>
+              <p class="imprime">Texte libre</p>
+            </div>
+            <p class="era-text">Célestin Freinet fait composer et imprimer aux enfants leurs propres textes. Les feuilles circulent&nbsp;: livre de vie, journal, échanges entre écoles.</p>
+          </article>
+          <article class="era era-demain" data-build="2">
+            <p class="era-kicker mono">Demain · notre école</p>
+            <div class="era-visual mini-print" aria-hidden="true">
+              <div class="mp-nozzle"></div>
+              <div class="mp-object">
+                <i style="--i:11"></i><i style="--i:10"></i><i style="--i:9"></i><i style="--i:8"></i><i style="--i:7"></i><i style="--i:6"></i><i style="--i:5"></i><i style="--i:4"></i><i style="--i:3"></i><i style="--i:2"></i><i style="--i:1"></i><i style="--i:0"></i>
+              </div>
+              <div class="mp-bed"></div>
+            </div>
+            <p class="era-text">Nos élèves conçoivent et impriment leurs propres objets. Ils servent à un résident, à un client, à un collègue.</p>
+          </article>
+        </div>
+        <p class="punch" data-build="3">Freinet donnait un lecteur aux textes des enfants. L’imprimante donne un usager aux objets de nos élèves.</p>
+      </section>
+
+      <!-- ================= 5 · COMMENT ÇA MARCHE ================= -->
+      <section class="slide is-dark s-fdm" id="slide-5" data-key="fonctionnement" data-chapter="La machine" data-transition="iris" aria-label="Un fil, de la chaleur, des couches">
+        <header class="slide-head"><h2 class="title">Un fil, de la chaleur, des couches</h2></header>
+        <div class="fdm">
+          <svg class="fdm-svg" id="fdm-svg" viewBox="0 0 820 600" data-scene="fdm" role="img" aria-label="Schéma animé : le fil quitte la bobine, la tête le fond et le dépose en passant d’un côté à l’autre, le plateau descend d’une couche à chaque passage.">
+            <defs>
+              <radialGradient id="fdm-glow">
+                <stop offset="0" stop-color="#FFF1C7" stop-opacity=".95"/>
+                <stop offset=".45" stop-color="#E3A535" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#E4632E" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect x="388" y="250" width="6" height="320" fill="#1B2E2D"/>
+            <rect x="726" y="250" width="6" height="320" fill="#1B2E2D"/>
+            <g id="fdm-spool">
+              <circle cx="120" cy="130" r="92" fill="#142322" stroke="#9DB1AF" stroke-width="2"/>
+              <circle cx="120" cy="130" r="65" fill="none" stroke="#127676" stroke-width="38"/>
+              <circle cx="120" cy="130" r="52" fill="none" stroke="#0B4E4E" stroke-width="1"/>
+              <circle cx="120" cy="130" r="64" fill="none" stroke="#0B4E4E" stroke-width="1"/>
+              <circle cx="120" cy="130" r="76" fill="none" stroke="#0B4E4E" stroke-width="1"/>
+              <circle cx="120" cy="130" r="24" fill="#0D1617" stroke="#9DB1AF" stroke-width="2"/>
+              <path d="M120 106 V96 M144 130 H154 M120 154 V164 M96 130 H86" stroke="#9DB1AF" stroke-width="3"/>
+            </g>
+            <path id="fdm-filament" d="M188 158 C 300 200, 560 130, 560 250" fill="none" stroke="#1FA3A0" stroke-width="4" stroke-linecap="round"/>
+            <rect x="300" y="232" width="470" height="8" rx="4" fill="#2B3A39"/>
+            <g id="fdm-bed">
+              <g id="fdm-layers"></g>
+              <rect x="380" y="364" width="360" height="14" rx="3" fill="#2B3A39" stroke="#9DB1AF" stroke-width="1"/>
+              <rect x="380" y="364" width="360" height="3" fill="#E3A535" opacity=".35"/>
+            </g>
+            <g id="fdm-head" transform="translate(560 0)">
+              <circle class="fdm-heat" cx="0" cy="350" r="42" fill="url(#fdm-glow)"/>
+              <rect x="-40" y="244" width="80" height="58" rx="6" fill="#1B2E2D" stroke="#9DB1AF" stroke-width="1.5"/>
+              <line x1="0" y1="244" x2="0" y2="302" stroke="#1FA3A0" stroke-width="4"/>
+              <circle id="fdm-gear-a" cx="-15" cy="273" r="12" fill="none" stroke="#E3A535" stroke-width="3" stroke-dasharray="4 3"/>
+              <circle id="fdm-gear-b" cx="15" cy="273" r="12" fill="none" stroke="#E3A535" stroke-width="3" stroke-dasharray="4 3"/>
+              <rect x="-32" y="302" width="64" height="34" rx="4" fill="#3A2A22" stroke="#E4632E" stroke-width="2"/>
+              <text x="0" y="325" text-anchor="middle" class="fdm-temp">220 °C</text>
+              <path d="M-12 336 L12 336 L3 351 L-3 351 Z" fill="#9DB1AF"/>
+            </g>
+            <g class="fdm-labels">
+              <text x="120" y="256" text-anchor="middle">Bobine de PLA · 1,75 mm</text>
+              <text x="770" y="216" text-anchor="end">Tête : moteur + buse</text>
+              <text x="560" y="592" text-anchor="middle">Le plateau descend d’une couche à chaque passage</text>
+            </g>
+          </svg>
+          <ol class="fdm-steps">
+            <li data-build="1"><span class="step-n mono">01</span><p>Un fil de plastique (PLA) de 1,75&nbsp;mm se déroule d’une bobine.</p></li>
+            <li data-build="2"><span class="step-n mono">02</span><p>Une buse le fond à 220&nbsp;°C et le dépose en traits de 0,4&nbsp;mm.</p></li>
+            <li data-build="3"><span class="step-n mono">03</span><p>L’objet monte de 0,2&nbsp;mm par couche. Un objet de 5&nbsp;cm, c’est 250&nbsp;couches.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================= 6 · POURQUOI LA P2S ================= -->
+      <section class="slide s-p2s" id="slide-6" data-key="p2s" data-chapter="La machine" aria-label="Pourquoi la Bambu Lab P2S">
+        <header class="slide-head"><h2 class="title">Pourquoi la Bambu Lab P2S</h2></header>
+        <div class="p2s">
+          <article class="machine-card card" data-build="1">
+            <div class="machine-top">
+              <svg class="machine-svg" viewBox="0 0 140 180" aria-hidden="true">
+                <rect x="12" y="6" width="116" height="28" rx="6" fill="#FBFAF5" stroke="#0D1617" stroke-width="2"/>
+                <circle cx="36" cy="20" r="7" fill="#127676"/><circle cx="59" cy="20" r="7" fill="#E4632E"/><circle cx="82" cy="20" r="7" fill="#E3A535"/><circle cx="105" cy="20" r="7" fill="#E7E2D4" stroke="#0D1617" stroke-width="1"/>
+                <rect x="6" y="38" width="128" height="136" rx="10" fill="#E7E2D4" stroke="#0D1617" stroke-width="2"/>
+                <rect x="16" y="48" width="108" height="98" rx="6" fill="rgba(18,118,118,.14)" stroke="#127676" stroke-width="2"/>
+                <rect x="40" y="62" width="60" height="6" rx="3" fill="#0D1617" opacity=".5"/>
+                <rect x="62" y="66" width="16" height="16" rx="2" fill="#0D1617"/>
+                <path d="M66 82 H74 L71 88 H69 Z" fill="#E4632E"/>
+                <rect x="58" y="112" width="24" height="20" fill="#127676"/>
+                <path d="M58 116 H82 M58 121 H82 M58 126 H82" stroke="rgba(13,22,23,.3)" stroke-width="1"/>
+                <rect x="30" y="132" width="80" height="5" rx="2" fill="#0D1617" opacity=".55"/>
+                <path d="M24 56 L40 50 M24 72 L52 60" stroke="#FBFAF5" stroke-width="2" opacity=".7"/>
+                <rect x="16" y="154" width="26" height="12" rx="2" fill="#0D1617"/>
+              </svg>
+              <ul class="machine-feats">
+                <li>Fermée, avec capteur de porte</li>
+                <li>Caméra qui repère une impression ratée</li>
+                <li>Volume d’impression de 25,6&nbsp;cm de côté</li>
+                <li>Prise en main sans réglages d’expert</li>
+              </ul>
+            </div>
+            <dl class="machine-price">
+              <div><dt>Combo, 4&nbsp;couleurs</dt><dd><span class="price-now">599&nbsp;€</span><span class="price-note">en promotion jusqu’au 1<sup>er</sup>&nbsp;décembre&nbsp;2026, 699&nbsp;€ au prix courant</span></dd></div>
+              <div><dt>Seule</dt><dd><span class="price-now price-small">449&nbsp;€</span><span class="price-note">puis 519&nbsp;€</span></dd></div>
+            </dl>
+          </article>
+          <div class="compare" data-build="2">
+            <table class="compare-table">
+              <caption class="sr-only">Comparaison avec quatre autres imprimantes</caption>
+              <thead><tr><th scope="col">Modèle</th><th scope="col">Prix indicatif</th><th scope="col">Pour une classe</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Bambu Lab A1 Combo</th><td>339&nbsp;€</td><td>Ouverte&nbsp;: buse et plateau accessibles. Déconseillée.</td></tr>
+                <tr><th scope="row">Bambu Lab P1S Combo</th><td>499&nbsp;€</td><td>Ancienne génération, plus bruyante, sans caméra à détection.</td></tr>
+                <tr><th scope="row">Elegoo Centauri Carbon&nbsp;2</th><td>349 à 399&nbsp;€</td><td>Fermée, mais plus de bricolage et moins accessible aux débutants.</td></tr>
+                <tr><th scope="row">Prusa CORE One+</th><td>1&#8239;349&nbsp;€</td><td>Fermée, européenne, filtre HEPA en option. Plus du double.</td></tr>
+                <tr class="is-pick"><th scope="row">Bambu Lab P2S Combo</th><td>599&nbsp;€</td><td>Fermée, caméra à détection, simple.</td></tr>
+              </tbody>
+            </table>
+            <p class="verdict" data-build="3">Fermée comme la Prusa, à moitié prix, plus simple que l’Elegoo.</p>
+            <p class="source-note">Prix relevés le 18&nbsp;novembre 2026, en partie sur des sites tiers&nbsp;: à vérifier avant commande.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 7 · LE CYCLE DU FAIRE ================= -->
+      <section class="slide is-dark s-cycle" id="slide-7" data-key="cycle" data-chapter="Les élèves" data-transition="iris" aria-label="Le cycle du faire">
+        <header class="slide-head"><h2 class="title">Le cycle du faire</h2></header>
+        <div class="cycle">
+          <canvas class="gears-canvas" id="gears-canvas" width="980" height="560" data-scene="gears" role="img" aria-label="Cinq engrenages imprimés couche par couche, qui tournent ensemble : observer, concevoir, imprimer, tester, corriger. Seul l’engrenage imprimer est orange.">Cinq engrenages qui tournent ensemble : observer, concevoir, imprimer, tester, corriger.</canvas>
+          <div class="cycle-text">
+            <p class="lead" data-build="1">L’imprimante n’est qu’un des cinq rouages.</p>
+            <p data-build="2">Ce qui fait apprendre, c’est le cycle entier, recommencé jusqu’à ce que l’objet serve.</p>
+            <p class="ref" data-build="3">Seymour Papert, <cite>Mindstorms</cite> (1980)&nbsp;: on apprend avec des «&nbsp;objets pour penser&nbsp;». Les siens, enfant, étaient des engrenages.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 8 · LE RATÉ ================= -->
+      <section class="slide is-dark s-rate" id="slide-8" data-key="rate" data-chapter="Les élèves" aria-label="Le raté est une donnée">
+        <header class="slide-head"><h2 class="title">Le raté est une donnée</h2></header>
+        <div class="rate">
+          <div class="rate-text">
+            <p class="lead" data-build="1">La P2S repère seule une impression ratée et se met en pause.</p>
+            <div class="questions" data-build="2">
+              <p class="questions-kicker mono">Avant de relancer, trois questions</p>
+              <ul>
+                <li>«&nbsp;C’est quoi exactement le problème&#8239;?&nbsp;»</li>
+                <li>«&nbsp;Qu’est-ce que j’ai déjà essayé&#8239;?&nbsp;»</li>
+                <li>«&nbsp;Où est-ce que je peux chercher&#8239;?&nbsp;»</li>
+              </ul>
+            </div>
+            <blockquote class="beckett" data-build="3">
+              <p lang="en">Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.</p>
+              <footer>Samuel Beckett, <cite lang="en">Worstward Ho</cite>, 1983</footer>
+            </blockquote>
+          </div>
+          <div class="rate-visual">
+            <canvas class="spaghetti-canvas" id="spaghetti-canvas" width="640" height="600" data-scene="spaghetti" role="img" aria-label="Animation : une impression se décolle et part en spaghettis, la machine se met en pause, puis le deuxième essai réussit.">Une impression ratée, puis réussie au deuxième essai.</canvas>
+            <button type="button" class="replay-ctl" id="spaghetti-replay" aria-label="Rejouer l’animation de l’impression ratée">Rejouer</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 9 · C'EST MOI QUI L'AI FAIT ================= -->
+      <section class="slide s-moi" id="slide-9" data-key="efficacite" data-chapter="Les élèves" aria-label="C’est moi qui l’ai fait">
+        <header class="slide-head"><h2 class="title">«&nbsp;C’est moi qui l’ai fait.&nbsp;»</h2></header>
+        <div class="moi">
+          <div class="moi-text">
+            <p class="lead" data-build="1">Pour Albert Bandura, rien ne nourrit autant le sentiment d’efficacité personnelle que l’expérience vécue de la réussite.</p>
+            <p data-build="2">Un objet imprimé est une réussite qu’on tient dans la main, qu’on montre, qu’on offre.</p>
+          </div>
+          <figure class="tower">
+            <ol class="tower-layers">
+              <li style="--i:0">J’ai trouvé un modèle.</li>
+              <li style="--i:1">Je l’ai modifié.</li>
+              <li style="--i:2" class="is-fail">Il a raté.</li>
+              <li style="--i:3">J’ai compris pourquoi.</li>
+              <li style="--i:4">Je l’ai corrigé.</li>
+              <li style="--i:5">Quelqu’un s’en sert.</li>
+            </ol>
+            <figcaption class="mono">La confiance monte couche par couche</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================= 10 · PLANCHER, PLAFOND, MURS ================= -->
+      <section class="slide s-plancher" id="slide-10" data-key="plancher-plafond" data-chapter="Les élèves" aria-label="Plancher bas, plafond haut, murs larges">
+        <header class="slide-head"><h2 class="title">Plancher bas, plafond haut, murs larges</h2></header>
+        <div class="room">
+          <svg class="room-svg" viewBox="0 0 720 540" aria-hidden="true">
+            <path class="room-wall" d="M142 380 L350 260 L350 60 L142 180 Z" fill="rgba(227,165,53,.14)" stroke="#0D1617" stroke-width="2"/>
+            <path class="room-wall" d="M350 260 L558 380 L558 180 L350 60 Z" fill="rgba(227,165,53,.22)" stroke="#0D1617" stroke-width="2"/>
+            <g class="room-panels">
+              <path d="M162 342 L236 299 L236 190 L162 233 Z" fill="rgba(18,118,118,.28)"/>
+              <path d="M256 288 L330 245 L330 136 L256 179 Z" fill="rgba(228,99,46,.25)"/>
+              <path d="M370 245 L444 288 L444 179 L370 136 Z" fill="rgba(227,165,53,.4)"/>
+              <path d="M464 299 L538 342 L538 233 L464 190 Z" fill="rgba(13,22,23,.12)"/>
+              <text transform="matrix(.866 -.5 0 1 170 300)" class="wall-txt">Soins</text>
+              <text transform="matrix(.866 -.5 0 1 262 246)" class="wall-txt">Cuisine</text>
+              <text transform="matrix(.866 .5 0 1 376 196)" class="wall-txt">Gestion</text>
+              <text transform="matrix(.866 .5 0 1 476 254)" class="wall-txt">École</text>
+            </g>
+            <path class="room-floor" d="M350 260 L558 380 L350 500 L142 380 Z" fill="rgba(18,118,118,.22)" stroke="#127676" stroke-width="3"/>
+            <path d="M246 440 L350 500 L454 440" fill="none" stroke="#127676" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+            <use href="#sym-person" x="322" y="350" width="40" height="66" color="#0D1617"/>
+            <g class="room-ceiling">
+              <path d="M622 470 V52" stroke="#E4632E" stroke-width="4" stroke-dasharray="10 8"/>
+              <path d="M608 70 L622 50 L636 70" fill="none" stroke="#E4632E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M606 470 H638" stroke="#E4632E" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <text x="350" y="530" text-anchor="middle" class="svg-cap-dark">plancher bas</text>
+            <text x="652" y="262" class="svg-cap-dark" transform="rotate(-90 652 262)" text-anchor="middle">plafond haut</text>
+            <text x="350" y="40" text-anchor="middle" class="svg-cap-dark">murs larges</text>
+          </svg>
+          <div class="room-labels">
+            <article class="room-card card-floor" data-build="1"><h3>Plancher bas</h3><p>Dès la première heure, personnaliser un modèle existant, sans savoir modéliser.</p></article>
+            <article class="room-card card-ceiling" data-build="2"><h3>Plafond haut</h3><p>Plus tard, dessiner son propre objet de zéro (Tinkercad, gratuit, dans le navigateur).</p></article>
+            <article class="room-card card-walls" data-build="3"><h3>Murs larges</h3><p>Soins, cuisine, gestion, vie de l’école&nbsp;: chacun y trouve son projet.</p></article>
+          </div>
+        </div>
+        <p class="ref">Seymour Papert (le plancher, le plafond) · Mitchel Resnick (les murs)</p>
+      </section>
+
+      <!-- ================= 11 · LE CADRE EXPLOSE ================= -->
+      <section class="slide is-dark s-cadre" id="slide-11" data-key="cadre" data-chapter="Les projets" data-transition="iris" aria-label="Ce qui sort du cadre">
+        <header class="slide-head"><h2 class="title">Ce qui sort du cadre</h2></header>
+        <div class="cadre" id="cadre" data-scene="explosion">
+          <div class="verdict-box" aria-hidden="true">
+            <p class="vb-label mono">Les verdicts</p>
+            <p class="vb-line">«&nbsp;Il finira comme son frère.&nbsp;»</p>
+            <p class="vb-line">«&nbsp;Aucune chance.&nbsp;»</p>
+          </div>
+          <p class="verdicts-trace"><span class="mono">Les verdicts</span> <s>«&nbsp;Il finira comme son frère.&nbsp;»</s> <s>«&nbsp;Aucune chance.&nbsp;»</s></p>
+          <div class="poles">
+            <div class="pole pole-soins">
+              <h3 class="pole-name">Soins</h3>
+              <ul><li class="chip">Pilulier tactile</li><li class="chip">Ouvre-blister</li><li class="chip">Pince à comprimé</li><li class="chip">Bague-calendrier de flacon</li><li class="chip">Support de gobelet</li><li class="chip">Modèle anatomique</li></ul>
+            </div>
+            <div class="pole pole-cuisine">
+              <h3 class="pole-name">Cuisine et salle</h3>
+              <ul><li class="chip">Emporte-pièce</li><li class="chip">Moule en silicone</li><li class="chip">Pochoir à cacao</li><li class="chip">Gabarit de dressage</li><li class="chip">Chevalet d’allergènes</li><li class="chip">Numéro de table</li></ul>
+            </div>
+            <div class="pole pole-gestion">
+              <h3 class="pole-name">Bureau et gestion</h3>
+              <ul><li class="chip">Plaque de porte</li><li class="chip">Plaque QR</li><li class="chip">Porte-badge</li><li class="chip">Organiseur de bureau</li><li class="chip">Produit de mini-entreprise</li><li class="chip">Porte-cartes de visite</li></ul>
+            </div>
+            <div class="pole pole-ecole">
+              <h3 class="pole-name">Toute l’école</h3>
+              <ul><li class="chip">Pièce cassée d’un objet</li><li class="chip">Plaque en braille</li><li class="chip">Pictogramme tactile</li><li class="chip">Pied de chaise</li><li class="chip">Support de matériel</li><li class="chip">Objet des portes ouvertes</li></ul>
+            </div>
+          </div>
+        </div>
+        <p class="caption">24 projets tirés de la recherche, dans toutes les options.</p>
+      </section>
+
+      <!-- ================= 12 · SOINS ================= -->
+      <section class="slide s-soins" id="slide-12" data-key="soins" data-chapter="Les projets" aria-label="Soins : une aide sur mesure">
+        <header class="slide-head"><h2 class="title">Soins&nbsp;: une aide sur mesure</h2></header>
+        <div class="soins">
+          <div class="soins-main">
+            <div class="soins-process" data-build="1">
+              <ol class="steps-strip">
+                <li><span class="mono">01</span>Observer en stage</li>
+                <li><span class="mono">02</span>Chercher ou adapter un modèle</li>
+                <li><span class="mono">03</span>Imprimer, faire tester</li>
+                <li><span class="mono">04</span>Améliorer</li>
+              </ol>
+              <p class="example"><span class="tag mono">Exemple</span>Une résidente n’arrive plus à ouvrir ses blisters&nbsp;: un élève imprime un ouvre-blister, le fait tester, l’ajuste.</p>
+            </div>
+            <div class="soins-facts" data-build="2">
+              <p class="stat"><span class="stat-big">94&nbsp;%</span><span class="stat-cap">d’économie au maximum face à une aide du commerce (équipe de Joshua Pearce)</span></p>
+              <p class="soins-ergo">Les ergothérapeutes jugent ces aides mieux ajustées, mais les soignants participent peu à leur création. Former des soignants qui osent en fabriquer comble un vrai manque.</p>
+            </div>
+            <p class="limit" data-build="3">Objet de confort ou d’apprentissage, jamais dispositif médical. Le PLA ne se stérilise pas à chaud.</p>
+          </div>
+          <figure class="pilulier" aria-label="Pilulier tactile pour la semaine, imprimé couche par couche">
+            <div class="pil-print">
+              <svg viewBox="0 0 500 360" aria-hidden="true">
+                <path d="M40 200 L90 140 L470 140 L420 200 Z" fill="#1D8F8C"/>
+                <path d="M420 200 L470 140 L470 250 L420 310 Z" fill="#0B4E4E"/>
+                <rect x="40" y="200" width="380" height="110" fill="#127676"/>
+                <path d="M40 212 H420 M40 224 H420 M40 236 H420 M40 248 H420 M40 260 H420 M40 272 H420 M40 284 H420 M40 296 H420" stroke="rgba(13,22,23,.22)" stroke-width="1.2"/>
+                <path d="M94.3 200 L144.3 140 M148.6 200 L198.6 140 M202.9 200 L252.9 140 M257.1 200 L307.1 140 M311.4 200 L361.4 140 M365.7 200 L415.7 140" stroke="#0B4E4E" stroke-width="3"/>
+                <g class="pil-days">
+                  <text x="91" y="183">L</text><text x="145" y="183">M</text><text x="199" y="183">M</text><text x="253" y="183">J</text><text x="307" y="183">V</text><text x="361" y="183">S</text><text x="415" y="183">D</text>
+                </g>
+                <g fill="#E3A535">
+                  <circle cx="102" cy="158" r="5"/><circle cx="156" cy="158" r="5"/><circle cx="211" cy="158" r="5"/><circle cx="265" cy="158" r="5"/><circle cx="319" cy="158" r="5"/><circle cx="374" cy="158" r="5"/><circle cx="428" cy="158" r="5"/>
+                </g>
+                <path d="M60 330 H460" stroke="#0D1617" stroke-width="3" opacity=".25" stroke-linecap="round"/>
+              </svg>
+              <div class="pil-nozzle"></div>
+            </div>
+            <figcaption class="mono">Pilulier tactile · 40&nbsp;g · ≈&nbsp;0,79&nbsp;€</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================= 13 · CUISINE ================= -->
+      <section class="slide s-cuisine" id="slide-13" data-key="cuisine" data-chapter="Les projets" aria-label="Cuisine : le plastique ne touche pas l’aliment">
+        <header class="slide-head"><h2 class="title">Cuisine&nbsp;: le plastique ne touche pas l’aliment</h2></header>
+        <ol class="chain" data-build="1">
+          <li class="chain-step" style="--s:0">
+            <svg viewBox="0 0 300 200" aria-hidden="true">
+              <rect x="40" y="168" width="220" height="10" rx="3" fill="#0D1617" opacity=".75"/>
+              <path d="M110 168 V124 Q110 96 150 96 Q190 96 190 124 V168 Z" fill="#127676"/>
+              <path d="M110 160 H190 M110 152 H190 M110 144 H190 M110 136 H190 M110 128 H190 M112 120 H188 M116 112 H184 M124 104 H176" stroke="rgba(13,22,23,.25)" stroke-width="1.2"/>
+              <path d="M140 52 H160 L154 68 H146 Z" fill="#0D1617"/><rect x="134" y="34" width="32" height="18" rx="3" fill="#0D1617"/>
+              <circle cx="150" cy="72" r="6" fill="#E3A535" class="hot-dot"/>
+            </svg>
+            <p><span class="mono">01</span>Imprimer un modèle en PLA</p>
+          </li>
+          <li class="chain-step" style="--s:1">
+            <svg viewBox="0 0 300 200" aria-hidden="true">
+              <rect x="80" y="70" width="140" height="108" rx="4" fill="none" stroke="#0D1617" stroke-width="3"/>
+              <rect class="silicone-fill" x="82" y="72" width="136" height="104" fill="#A8D8D3"/>
+              <path d="M120 176 V142 Q120 122 150 122 Q180 122 180 142 V176 Z" fill="#127676" opacity=".9"/>
+              <path class="pour-stream" d="M104 36 C 112 50, 114 60, 114 74" stroke="#A8D8D3" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <path d="M58 10 L110 26 L100 44 L62 36 Z" fill="#FBFAF5" stroke="#0D1617" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+            <p><span class="mono">02</span>Couler un silicone alimentaire</p>
+          </li>
+          <li class="chain-step" style="--s:2">
+            <svg viewBox="0 0 300 200" aria-hidden="true">
+              <rect x="70" y="60" width="160" height="116" rx="12" fill="#A8D8D3" stroke="#0B4E4E" stroke-width="2"/>
+              <path d="M120 60 V96 Q120 116 150 116 Q180 116 180 96 V60 Z" fill="#FBFAF5" stroke="#0B4E4E" stroke-width="2" stroke-dasharray="5 4"/>
+              <path d="M226 40 Q250 20 262 44" stroke="#0D1617" stroke-width="2.5" fill="none"/><path d="M256 34 L263 46 L250 46" fill="none" stroke="#0D1617" stroke-width="2.5"/>
+            </svg>
+            <p><span class="mono">03</span>Démouler</p>
+          </li>
+          <li class="chain-step" style="--s:3">
+            <svg viewBox="0 0 300 200" aria-hidden="true">
+              <path d="M30 170 H270" stroke="#0D1617" stroke-width="3" opacity=".3" stroke-linecap="round"/>
+              <g class="praline" style="--p:0"><path d="M46 168 V140 Q46 118 72 118 Q98 118 98 140 V168 Z" fill="#5C3520"/><path d="M58 134 Q66 124 80 126" stroke="#A36A45" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+              <g class="praline" style="--p:1"><path d="M124 168 V140 Q124 118 150 118 Q176 118 176 140 V168 Z" fill="#6B3E26"/><path d="M136 134 Q144 124 158 126" stroke="#A36A45" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+              <g class="praline" style="--p:2"><path d="M202 168 V140 Q202 118 228 118 Q254 118 254 140 V168 Z" fill="#5C3520"/><path d="M214 134 Q222 124 236 126" stroke="#A36A45" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+            </svg>
+            <p><span class="mono">04</span>Chocolat, gélatine, pâte d’amande</p>
+          </li>
+        </ol>
+        <div class="cuisine-facts">
+          <div class="rule" data-build="2">
+            <p>Le PLA Basic n’est pas alimentaire (Bambu). Le PLA Pure est testé selon le règlement (UE) 10/2011, de 0 à 60&nbsp;°C.</p>
+            <p class="lead">Une leçon d’HACCP par l’exemple.</p>
+          </div>
+          <div class="salle" data-build="3">
+            <p class="kicker mono">En salle</p>
+            <p>Chevalets d’allergènes, numéros de table, porte-menus.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 14 · GESTION ================= -->
+      <section class="slide is-dark s-gestion" id="slide-14" data-key="gestion" data-chapter="Les projets" aria-label="Gestion : un prix de revient qu’on mesure">
+        <header class="slide-head"><h2 class="title">Gestion&nbsp;: un prix de revient qu’on mesure</h2></header>
+        <div class="gestion">
+          <form class="calc" id="calc" data-scene="calc" aria-label="Calculateur du coût de revient d’un objet imprimé">
+            <fieldset class="calc-presets">
+              <legend class="mono">Objet, exemples de la recherche</legend>
+              <button type="button" class="preset" data-mass="8" data-min="10" aria-pressed="false">Porte-clés</button>
+              <button type="button" class="preset" data-mass="15" data-min="30" aria-pressed="false">Emporte-pièce</button>
+              <button type="button" class="preset" data-mass="40" data-min="75" aria-pressed="true">Pilulier</button>
+              <button type="button" class="preset" data-mass="60" data-min="130" aria-pressed="false">Plaque de porte</button>
+              <button type="button" class="preset" data-mass="150" data-min="375" aria-pressed="false">Modèle anatomique</button>
+            </fieldset>
+            <div class="calc-row"><label for="calc-mass">Masse de fil</label><input type="range" id="calc-mass" min="1" max="300" step="1" value="40"><output id="calc-mass-out" for="calc-mass">40&nbsp;g</output></div>
+            <div class="calc-row"><label for="calc-hours">Durée d’impression</label><input type="range" id="calc-hours" min="5" max="720" step="5" value="75"><output id="calc-hours-out" for="calc-hours">1&nbsp;h&nbsp;15</output></div>
+            <div class="calc-row"><label for="calc-price">Prix du fil</label><input type="range" id="calc-price" min="10" max="30" step="0.01" value="17.19"><output id="calc-price-out" for="calc-price">17,19&nbsp;€/kg</output></div>
+            <div class="calc-row"><label for="calc-kwh">Prix de l’électricité</label><input type="range" id="calc-kwh" min="0.1" max="0.6" step="0.01" value="0.3"><output id="calc-kwh-out" for="calc-kwh">0,30&nbsp;€/kWh</output></div>
+            <div class="calc-result">
+              <p class="calc-total"><span class="mono">Coût de revient</span><output id="calc-total" aria-live="polite">0,79&nbsp;€</output></p>
+              <div class="calc-bar" aria-hidden="true"><span class="bar-fil" id="calc-bar-fil"></span><span class="bar-elec" id="calc-bar-elec"></span></div>
+              <p class="calc-split"><span class="sw sw-fil" aria-hidden="true"></span>Fil <output id="calc-fil">0,69&nbsp;€</output><span class="sw sw-elec" aria-hidden="true"></span>Électricité <output id="calc-elec">0,10&nbsp;€</output></p>
+              <p class="calc-note">Électricité&nbsp;: 0,2&nbsp;kWh par heure, plus 0,075&nbsp;kWh de chauffe. Poids et durées estimés&nbsp;; le logiciel donne le poids exact avant impression.</p>
+            </div>
+          </form>
+          <div class="gestion-text">
+            <p class="lead" data-build="1">Fil au gramme près, électricité au kilowattheure&nbsp;: les élèves mesurent eux-mêmes chaque composante du coût, puis ajoutent amortissement, marge et TVA.</p>
+            <p data-build="2">L’achat de l’imprimante est lui-même un exercice&nbsp;: un marché public de faible montant, avec comparaison d’offres.</p>
+            <p class="limit" data-build="3">Pour vendre, des modèles dessinés par les élèves, ou sous licence Creative Commons sans «&nbsp;NC&nbsp;». La licence par défaut de MakerWorld interdit la vente.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 15 · RÉPARER ================= -->
+      <section class="slide is-dark s-reparation" id="slide-15" data-key="reparation" data-chapter="Les projets" aria-label="Toute l’école : réparer plutôt que racheter">
+        <header class="slide-head"><h2 class="title">Toute l’école&nbsp;: réparer plutôt que racheter</h2></header>
+        <div class="reparation">
+          <figure class="repair" aria-label="Animation : un bouton de tiroir cassé est remplacé par une pièce imprimée">
+            <svg viewBox="0 0 440 440" aria-hidden="true">
+              <rect x="50" y="200" width="340" height="190" rx="14" fill="#142322" stroke="#9DB1AF" stroke-width="2"/>
+              <rect x="70" y="220" width="300" height="150" rx="8" fill="none" stroke="#2B3A39" stroke-width="2"/>
+              <g class="repair-stub">
+                <rect x="208" y="276" width="24" height="18" rx="2" fill="#5D6B6A"/>
+                <path d="M208 276 L214 266 L220 274 L226 264 L232 276 Z" fill="#5D6B6A"/>
+              </g>
+              <g class="repair-shards">
+                <path d="M150 330 L160 322 L166 334 Z" fill="#5D6B6A"/><path d="M268 344 L280 338 L278 350 Z" fill="#5D6B6A"/>
+              </g>
+              <g class="repair-knob">
+                <g class="repair-knob-print">
+                  <rect x="196" y="60" width="48" height="30" rx="6" fill="#127676"/>
+                  <rect x="206" y="90" width="28" height="20" fill="#0B4E4E"/>
+                  <path d="M196 66 H244 M196 72 H244 M196 78 H244 M196 84 H244 M206 96 H234 M206 102 H234" stroke="rgba(13,22,23,.3)" stroke-width="1.2"/>
+                </g>
+                <circle class="repair-glow" cx="220" cy="58" r="16" fill="#E3A535" opacity=".0"/>
+              </g>
+              <g class="repair-check"><circle cx="330" cy="140" r="30" fill="none" stroke="#1FA3A0" stroke-width="4"/><path d="M316 140 L327 151 L346 128" stroke="#1FA3A0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <text x="220" y="425" text-anchor="middle" class="svg-cap">pièce cassée, pièce imprimée</text>
+            </svg>
+          </figure>
+          <div class="reparation-main">
+            <p class="lead" data-build="1">Droit à la réparation&nbsp;: la directive (UE) 2024/1799, votée à la Chambre le 12&nbsp;novembre 2026.</p>
+            <ul class="themes" data-build="2">
+              <li><strong>Consommation</strong>réparer, obsolescence</li>
+              <li><strong>Budget</strong>fabriquer ou acheter&#8239;?</li>
+              <li><strong>Médias</strong>licences, droits d’auteur, données</li>
+              <li><strong>Vivre ensemble</strong>une charte d’usage écrite avec les élèves</li>
+              <li><strong>Travail</strong>les métiers de la fabrication numérique</li>
+              <li><strong>État</strong>qui fixe les normes&#8239;?</li>
+            </ul>
+            <p class="punch" data-build="3">Et l’école est le premier client&nbsp;: signalétique, braille, réparations, portes ouvertes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 16 · LA RECHERCHE ================= -->
+      <section class="slide s-recherche" id="slide-16" data-key="recherche" data-chapter="Les conditions" data-transition="iris" aria-label="Ce que dit la recherche">
+        <header class="slide-head"><h2 class="title">Ce que dit la recherche</h2></header>
+        <div class="research">
+          <figure class="waffle-fig" data-build="1">
+            <div class="waffle" role="img" aria-label="39 cas recensés : 29 positifs, 3 neutres, 7 négatifs">
+              <span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span>
+              <span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span>
+              <span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell pos" title="Cas positif"></span><span class="cell neu" title="Cas neutre"></span><span class="cell neu" title="Cas neutre"></span><span class="cell neu" title="Cas neutre"></span><span class="cell neg" title="Cas négatif"></span><span class="cell neg" title="Cas négatif"></span><span class="cell neg" title="Cas négatif"></span><span class="cell neg" title="Cas négatif"></span><span class="cell neg" title="Cas négatif"></span><span class="cell neg" title="Cas négatif"></span><span class="cell neg" title="Cas négatif"></span>
+            </div>
+            <figcaption>
+              <ul class="legend">
+                <li><span class="sw pos" aria-hidden="true"></span><b>29</b>positifs</li>
+                <li><span class="sw neu" aria-hidden="true"></span><b>3</b>neutres</li>
+                <li><span class="sw neg" aria-hidden="true"></span><b>7</b>négatifs</li>
+              </ul>
+              <p class="source-note">39 cas recensés par une revue de littérature (Fokides, 2024).</p>
+            </figcaption>
+          </figure>
+          <ul class="findings" data-build="2">
+            <li><span class="mono">Net</span>Motivation, intérêt, engagement.</li>
+            <li><span class="mono">Fréquent</span>Résolution de problèmes&nbsp;: l’effet cognitif le plus rapporté (26&nbsp;% des études d’une revue).</li>
+            <li><span class="mono">Mitigé</span>Connaissances, capacité spatiale, créativité.</li>
+          </ul>
+          <p class="conclusion" data-build="3">L’imprimante n’apprend rien toute seule. Son effet tient au projet qu’elle sert.</p>
+        </div>
+      </section>
+
+      <!-- ================= 17 · LE SYNDROME DU PORTE-CLÉS ================= -->
+      <section class="slide is-dark s-porte-cles" id="slide-17" data-key="porte-cles" data-chapter="Les conditions" aria-label="Le syndrome du porte-clés">
+        <header class="slide-head"><h2 class="title">Le syndrome du porte-clés</h2></header>
+        <div class="keychain">
+          <canvas class="keys-canvas" id="keys-canvas" width="700" height="560" data-scene="keys" role="img" aria-label="Animation : l’imprimante produit des porte-clés en tas, puis, six mois plus tard, elle prend la poussière.">Une imprimante qui ne fabrique que des porte-clés finit au placard.</canvas>
+          <div class="keychain-text">
+            <blockquote class="blikstein" data-build="1">
+              <p>«&nbsp;L’atelier est devenu une usine à porte-clés.&nbsp;»</p>
+              <footer>Paulo Blikstein, 2013 (trad.)</footer>
+            </blockquote>
+            <div class="parades-block" data-build="2">
+              <p class="kicker mono">Trois parades</p>
+              <ul class="parades">
+                <li>Un projet par option, défini avant l’achat.</li>
+                <li>Un référent et un collègue relais par option, pas un technopédagogue isolé.</li>
+                <li>Un bilan chiffré en juin.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 18 · SÉCURITÉ ================= -->
+      <section class="slide s-securite" id="slide-18" data-key="securite" data-chapter="Les conditions" aria-label="Sûre, à condition de la cadrer">
+        <header class="slide-head"><h2 class="title">Sûre, à condition de la cadrer</h2></header>
+        <div class="risks">
+          <div class="risk-row" data-build="1">
+            <p class="risk-row-label mono">Dans la salle</p>
+            <article class="risk">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="16" r="3"/><circle cx="26" cy="10" r="2.5"/><circle cx="34" cy="20" r="3.5"/><circle cx="20" cy="26" r="2"/><circle cx="30" cy="32" r="2.5"/><path d="M8 40 Q16 34 24 40 T40 40" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
+              <div><h3>Particules</h3><p>Machine fermée, PLA uniquement, local ventilé, loin des places où l’on reste des heures.</p></div>
+            </article>
+            <article class="risk">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 C30 14 36 18 36 28 A12 12 0 0 1 12 28 C12 22 16 18 18 14 C20 20 22 22 24 22 C24 16 22 10 24 4 Z" fill="none" stroke-width="3" stroke-linejoin="round"/></svg>
+              <div><h3>Brûlures</h3><p>Buse jusqu’à 300&nbsp;°C&nbsp;: on n’ouvre pas pendant l’impression, un capteur de porte veille.</p></div>
+            </article>
+            <article class="risk">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18 H16 L26 9 V39 L16 30 H8 Z" fill="none" stroke-width="3" stroke-linejoin="round"/><path d="M32 17 Q37 24 32 31 M37 12 Q45 24 37 36" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
+              <div><h3>Bruit</h3><p>45 à 54&nbsp;dB à 1&nbsp;m&nbsp;: les longues impressions tournent hors cours.</p></div>
+            </article>
+          </div>
+          <div class="risk-row" data-build="2">
+            <p class="risk-row-label mono">Dans le réseau et la durée</p>
+            <article class="risk">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="21" width="28" height="21" rx="4" fill="none" stroke-width="3"/><path d="M16 21 V15 A8 8 0 0 1 32 15 V21" fill="none" stroke-width="3"/><circle cx="24" cy="31" r="3"/></svg>
+              <div><h3>Données</h3><p>Un compte d’établissement, pas de comptes élèves&nbsp;; mode réseau local si nécessaire.</p></div>
+            </article>
+            <article class="risk">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 8 A10 10 0 0 0 20 22 L8 34 L14 40 L26 28 A10 10 0 0 0 40 18 L33 21 L27 15 Z" fill="none" stroke-width="3" stroke-linejoin="round"/></svg>
+              <div><h3>Pannes</h3><p>Garantie légale de deux ans, une tête et un plateau de rechange en stock.</p></div>
+            </article>
+            <article class="risk">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6 H30 L38 14 V42 H12 Z" fill="none" stroke-width="3" stroke-linejoin="round"/><path d="M18 27 L23 32 L31 22" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><h3>Usage détourné</h3><p>Charte d’usage&nbsp;: tout fichier est validé par l’enseignant avant impression.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 19 · COMBIEN ================= -->
+      <section class="slide is-dark s-cout" id="slide-19" data-key="cout" data-chapter="Les conditions" aria-label="Environ 800 euros la première année">
+        <header class="slide-head"><h2 class="title">Environ 800&nbsp;€ la première année</h2></header>
+        <figure class="budget" data-build="1">
+          <div class="budget-bar" role="img" aria-label="Budget de la première année : imprimante 599 euros, consommables et pièces de 185 à 240 euros. Total d’environ 800 euros.">
+            <span class="seg seg-machine" style="--v:599" title="Imprimante P2S Combo : 599 €"><b>Imprimante P2S Combo</b><em>599&nbsp;€</em></span>
+            <span class="seg seg-conso" style="--v:212.5" title="Consommables et pièces : 185 à 240 €"><b>Consommables</b><em>185 à 240&nbsp;€</em></span>
+          </div>
+          <div class="budget-axis" aria-hidden="true">
+            <span style="left:0px">0</span><span style="left:270.4px">200</span><span style="left:540.7px">400</span><span style="left:814.1px">600</span><span style="left:1084.4px">800&nbsp;€</span>
+          </div>
+          <p class="budget-detail">Consommables&nbsp;: 6&nbsp;kg de fil (100 à 120&nbsp;€), une tête et un plateau de rechange (55 à 70&nbsp;€), du silicone alimentaire pour les moules (30 à 50&nbsp;€).</p>
+          <figcaption class="source-note">Au prix de la promotion. Au prix courant (Combo à 699&nbsp;€), compter environ 900&nbsp;€.</figcaption>
+        </figure>
+        <div class="tiles" data-build="2">
+          <p class="tile"><span class="tile-big">150 à 250&nbsp;€</span><span class="tile-cap">par an ensuite, pour le fil et l’usure</span></p>
+          <p class="tile"><span class="tile-big">0,17 à 3&nbsp;€</span><span class="tile-cap">par objet, du porte-clés au modèle anatomique</span></p>
+        </div>
+        <p class="financing" data-build="3">Le chemin le plus court&nbsp;: budget de fonctionnement, association de parents, bénéfices d’une mini-entreprise. Le Fonds d’équipement de la FWB (80&nbsp;%) existe, mais son dossier pèse lourd pour 600&nbsp;€.</p>
+      </section>
+
+      <!-- ================= 20 · ANNÉE PILOTE ================= -->
+      <section class="slide s-pilote" id="slide-20" data-key="pilote" data-chapter="Les conditions" aria-label="Une année pilote, un bilan en juin">
+        <header class="slide-head"><h2 class="title">Une année pilote, un bilan en juin</h2></header>
+        <ol class="timeline">
+          <li class="milestone" style="--n:1" data-build="1">
+            <div class="ms-stack" aria-hidden="true"><i></i></div>
+            <p class="ms-when mono">Décembre</p>
+            <p class="ms-what">Achat après comparaison d’offres. Installation dans un local ventilé, compte d’établissement.</p>
+          </li>
+          <li class="milestone" style="--n:2" data-build="2">
+            <div class="ms-stack" aria-hidden="true"><i></i><i></i></div>
+            <p class="ms-when mono">Janvier</p>
+            <p class="ms-what">Charte d’usage écrite avec les élèves. Prise en main par les collègues volontaires.</p>
+          </li>
+          <li class="milestone" style="--n:3" data-build="3">
+            <div class="ms-stack" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p class="ms-when mono">Février à mai</p>
+            <p class="ms-what">Un projet par option&nbsp;: une aide technique, un moule, une mini-entreprise, une réparation. Impressions en direct aux portes ouvertes.</p>
+          </li>
+          <li class="milestone is-end" style="--n:4" data-build="4">
+            <div class="ms-stack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p class="ms-when mono">Juin</p>
+            <p class="ms-what">Bilan chiffré&nbsp;: objets, kilos de fil, coût réel, avis des collègues. On décide d’étendre ou non.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ================= 21 · CE QUE JE PROPOSE ================= -->
+      <section class="slide is-teal s-proposition" id="slide-21" data-key="proposition" data-chapter="La décision" data-transition="iris" aria-label="Ce que je propose">
+        <header class="slide-head"><h2 class="title">Ce que je propose</h2></header>
+        <p class="proposal" data-build="1">Pour environ 800&nbsp;€ la première année, l’école se dote d’un outil commun à toutes les options, au service de projets précis et de la vie de l’école.</p>
+        <div class="asks" data-build="2">
+          <div class="ask">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke-width="3.5"/><path d="M15 25 L21 31 L33 17" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p>Un accord pour une année pilote</p>
+          </div>
+          <div class="ask">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M34 12 A15 15 0 1 0 34 36" fill="none" stroke-width="3.5" stroke-linecap="round"/><path d="M8 21 H28 M8 28 H26" stroke-width="3.5" stroke-linecap="round"/></svg>
+            <p>Un budget d’environ 800&nbsp;€</p>
+          </div>
+          <div class="ask">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16 H30 A5 5 0 1 0 25 11 M6 24 H38 A5 5 0 1 1 33 29 M6 32 H22" fill="none" stroke-width="3.5" stroke-linecap="round"/></svg>
+            <p>Un coin ventilé pour l’installer</p>
+          </div>
+        </div>
+        <div class="deal" data-build="3">
+          <p>En retour&nbsp;: un référent, un collègue relais par option, une charte écrite avec les élèves, un bilan chiffré en juin.</p>
+          <button type="button" class="launch" id="launch-pilot">Lancer l’année pilote</button>
+        </div>
+      </section>
+
+      <!-- ================= 22 · ÉPUISER LE CHAMP DU POSSIBLE ================= -->
+      <section class="slide is-dark s-fin thanks-slide" id="slide-22" data-key="fin" data-chapter="La décision" aria-label="Merci">
+        <div class="fin">
+          <h2 class="sr-only">Merci</h2>
+          <canvas class="fin-canvas" id="fin-canvas" width="1300" height="280" data-scene="textprint" data-lines="MERCI" data-size="230" data-status="fin-status" aria-hidden="true">Merci</canvas>
+          <p class="fin-status mono" id="fin-status" aria-hidden="true">Préchauffage de la buse</p>
+          <blockquote class="pindare">
+            <p>«&nbsp;Ô mon âme, n’aspire pas à la vie immortelle, mais épuise le champ du possible.&nbsp;»</p>
+            <footer>Pindare, <cite>III<sup>e</sup>&nbsp;Pythique</cite>, en exergue du <cite>Mythe de Sisyphe</cite> d’Albert Camus (1942)</footer>
+          </blockquote>
+          <form class="imprime-form" id="imprime-form" data-scene="printform" data-target="fin-canvas">
+            <label for="imprime-input">Et vous, qu’imprimeriez-vous&#8239;?</label>
+            <div class="imprime-row">
+              <input type="text" id="imprime-input" name="objet" maxlength="22" value="un ouvre-blister" autocomplete="off" spellcheck="false">
+              <button type="submit" class="launch launch-small">Imprimer</button>
+            </div>
+            <p class="sr-only" id="imprime-live" aria-live="polite">La machine imprime « Merci ».</p>
+          </form>
+          <p class="thanks-credit">
+            Made by <a href="https://www.linkedin.com/in/antonin-bareau/" target="_blank" rel="noopener noreferrer">Antonin Bareau</a> avec l’aide essentielle d’un ou plusieurs LLM<br>
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">Licence creative common : CC-by-nc-sa</a>
+          </p>
+        </div>
+      </section>
+
+      <div class="print-line" id="print-line" aria-hidden="true"></div>
+      <div class="iris-ring" id="iris-ring" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <footer class="hud hud-bottom">
+    <div class="deck-controls" role="group" aria-label="Commandes de la présentation">
+      <button type="button" class="ctl" id="btn-prev" aria-label="Diapositive précédente" title="Précédente (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="ctl" id="btn-next" aria-label="Diapositive suivante" title="Suivante (→ ou espace)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="ctl fullscreen-ctl" id="btn-fullscreen" aria-label="Plein écran et apparitions pas à pas" aria-pressed="false" title="Plein écran (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="progress" id="progress" role="progressbar" aria-label="Avancement de la présentation" aria-valuemin="1" aria-valuemax="22" aria-valuenow="1">
+      <div class="progress-ticks" id="progress-ticks"></div>
+      <div class="progress-nozzle" id="progress-nozzle"></div>
+    </div>
+    <p class="counter" id="counter" aria-live="polite">01 / 22</p>
+  </footer>
+  <p class="rotate-hint" aria-hidden="true">Tournez l’écran pour voir la présentation en grand.</p>
+</div>
+
+<script src="scenes.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
